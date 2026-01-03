@@ -1,0 +1,108 @@
+
+:root {
+  --bg-gradient: linear-gradient(135deg, #667eea, #764ba2);
+  --card-bg: #ffffff;
+  --text-color: #000000;
+  --button-bg: #f0f0f0;
+  --border-color: #ccc;
+}
+
+body.dark {
+  --bg-gradient: linear-gradient(135deg, #141e30, #243b55);
+  --card-bg: #1f1f1f;
+  --text-color: #ffffff;
+  --button-bg: #333333;
+  --border-color: #555555;
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: var(--bg-gradient);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-color);
+  transition: all 0.3s ease;
+}
+
+.game-container {
+  background: var(--card-bg);
+  padding: 25px;
+  border-radius: 12px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.controls {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.controls input {
+  width: 90px;
+  padding: 5px;
+  background: var(--button-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+}
+
+.controls button,
+.choices button,
+.modal-content button {
+  padding: 6px 12px;
+  cursor: pointer;
+  background: var(--button-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  transition: background 0.3s ease;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: space-around;
+  margin: 12px 0;
+  font-weight: bold;
+}
+
+#message {
+  margin: 12px 0;
+  min-height: 20px;
+}
+
+.win { color: #2ecc71; }
+.lose { color: #e74c3c; }
+.draw { color: #f39c12; }
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: var(--card-bg);
+  padding: 25px;
+  border-radius: 10px;
+  text-align: center;
+}
